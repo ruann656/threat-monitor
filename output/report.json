@@ -1,0 +1,729 @@
+{
+  "report": {
+    "generated_at": "2026-12-10 16:29:33",
+    "tool": "threat_monitor.py — автоматизированный мониторинг и реагирование на угрозы",
+    "description": "Угрозы найдены по логам Suricata и данным VirusTotal и Vulners; для каждой рассчитана оценка риска от 0 до 100."
+  },
+  "sources": {
+    "suricata": {
+      "path": "logs\\eve.json",
+      "total": 226,
+      "loaded": 224,
+      "skipped": 2,
+      "error": ""
+    },
+    "virustotal": {
+      "mode": "examples",
+      "reason": "API-ключ не задан",
+      "requests": 0,
+      "errors": [],
+      "checked": 5
+    },
+    "vulners": {
+      "mode": "examples",
+      "reason": "API-ключ не задан",
+      "requests": 0,
+      "errors": [],
+      "cves_requested": 4
+    }
+  },
+  "settings": {
+    "log_path": "logs\\eve.json",
+    "vt_api_key": "не задан",
+    "vulners_api_key": "не задан",
+    "api_timeout": 20.0,
+    "vt_request_delay": 16.0,
+    "api_retry_delay": 10.0,
+    "vulners_request_delay": 1.0,
+    "vt_max_ips": 10,
+    "vulners_days": 30,
+    "vulners_top": 5,
+    "alert_threshold": 10,
+    "dns_threshold": 50,
+    "cvss_threshold": 7.0,
+    "vt_malicious_max": 30,
+    "risk_weight_cvss": 0.4,
+    "risk_weight_vt": 0.3,
+    "risk_weight_log": 0.3,
+    "risk_critical": 80.0,
+    "risk_high": 60.0,
+    "risk_medium": 40.0,
+    "output_dir": "output",
+    "report_format": "both",
+    "chart_top": 5,
+    "telegram_bot_token": "не задан",
+    "telegram_chat_id": "",
+    "email_smtp_server": "",
+    "email_smtp_port": 587,
+    "email_from": "",
+    "email_to": "",
+    "email_password": "не задан"
+  },
+  "summary": {
+    "threats_total": 14,
+    "by_level": {
+      "критический": 2,
+      "высокий": 4,
+      "средний": 7,
+      "низкий": 1
+    },
+    "blocked_ips": [
+      "203.0.113.77"
+    ],
+    "notified": 6
+  },
+  "top_external_ips": [
+    {
+      "ip": "203.0.113.53",
+      "alerts": 0,
+      "dns_queries": 80,
+      "total": 80,
+      "suspicious": true
+    },
+    {
+      "ip": "198.51.100.23",
+      "alerts": 26,
+      "dns_queries": 0,
+      "total": 26,
+      "suspicious": true
+    },
+    {
+      "ip": "203.0.113.77",
+      "alerts": 20,
+      "dns_queries": 0,
+      "total": 20,
+      "suspicious": true
+    },
+    {
+      "ip": "198.51.100.61",
+      "alerts": 10,
+      "dns_queries": 0,
+      "total": 10,
+      "suspicious": true
+    },
+    {
+      "ip": "198.51.100.90",
+      "alerts": 10,
+      "dns_queries": 0,
+      "total": 10,
+      "suspicious": true
+    }
+  ],
+  "threats": [
+    {
+      "id": "ip:203.0.113.77",
+      "type": "ip_address",
+      "indicator": "203.0.113.77",
+      "title": "Подозрительный IP-адрес: ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 20 (порог 10)",
+        "детектов в VirusTotal: 18"
+      ],
+      "suricata": {
+        "alerts_count": 20,
+        "max_severity": 1,
+        "top_signatures": [
+          "ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt — 12",
+          "ET EXPLOIT Possible CVE-2021-42013 Apache HTTPD Path Traversal RCE Attempt — 8"
+        ],
+        "target_ports": [
+          80
+        ],
+        "targets": [
+          "192.168.10.20"
+        ],
+        "cves": [
+          "CVE-2021-41773",
+          "CVE-2021-42013"
+        ],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 18,
+        "suspicious": 4,
+        "harmless": 48,
+        "undetected": 25,
+        "as_owner": "Example Cloud LLC",
+        "tags": [
+          "exploit",
+          "scanner"
+        ],
+        "source": "example"
+      },
+      "risk": {
+        "score": 87.2,
+        "level": "критический",
+        "factors": {
+          "log": 1.0,
+          "vt": 0.6,
+          "cvss": 0.98
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3,
+          "cvss": 0.4
+        }
+      },
+      "response": [
+        "имитация блокировки IP",
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2021-41773",
+      "type": "vulnerability",
+      "indicator": "CVE-2021-41773",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 9.8 (порог 7.0)",
+        "попыток эксплуатации в логах: 12",
+        "источники: 203.0.113.77"
+      ],
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "published": "2021-10-05",
+      "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773",
+      "suricata": {
+        "events": 12,
+        "src_ips": [
+          "203.0.113.77"
+        ],
+        "signatures": [
+          "ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt"
+        ]
+      },
+      "risk": {
+        "score": 81.7,
+        "level": "критический",
+        "factors": {
+          "cvss": 0.98,
+          "log": 0.6
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "рекомендация: установить обновление",
+        "уведомление"
+      ]
+    },
+    {
+      "id": "ip:198.51.100.61",
+      "type": "ip_address",
+      "indicator": "198.51.100.61",
+      "title": "Подозрительный IP-адрес: ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143)",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 10 (порог 10)",
+        "детектов в VirusTotal: 27"
+      ],
+      "suricata": {
+        "alerts_count": 10,
+        "max_severity": 1,
+        "top_signatures": [
+          "ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143) — 10"
+        ],
+        "target_ports": [
+          445
+        ],
+        "targets": [
+          "192.168.10.30"
+        ],
+        "cves": [
+          "CVE-2017-0143"
+        ],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 27,
+        "suspicious": 5,
+        "harmless": 40,
+        "undetected": 23,
+        "as_owner": "Example Telecom Ltd.",
+        "tags": [
+          "botnet",
+          "malware",
+          "scanner"
+        ],
+        "source": "example"
+      },
+      "risk": {
+        "score": 77.2,
+        "level": "высокий",
+        "factors": {
+          "log": 0.5,
+          "vt": 0.9,
+          "cvss": 0.88
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3,
+          "cvss": 0.4
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2021-42013",
+      "type": "vulnerability",
+      "indicator": "CVE-2021-42013",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 9.8 (порог 7.0)",
+        "попыток эксплуатации в логах: 8",
+        "источники: 203.0.113.77"
+      ],
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "published": "2021-10-07",
+      "description": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42013",
+      "suricata": {
+        "events": 8,
+        "src_ips": [
+          "203.0.113.77"
+        ],
+        "signatures": [
+          "ET EXPLOIT Possible CVE-2021-42013 Apache HTTPD Path Traversal RCE Attempt"
+        ]
+      },
+      "risk": {
+        "score": 73.1,
+        "level": "высокий",
+        "factors": {
+          "cvss": 0.98,
+          "log": 0.4
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2017-0143",
+      "type": "vulnerability",
+      "indicator": "CVE-2017-0143",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 8.8 (порог 7.0)",
+        "попыток эксплуатации в логах: 10",
+        "источники: 198.51.100.61"
+      ],
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "published": "2017-03-17",
+      "description": "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-0143",
+      "suricata": {
+        "events": 10,
+        "src_ips": [
+          "198.51.100.61"
+        ],
+        "signatures": [
+          "ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143)"
+        ]
+      },
+      "risk": {
+        "score": 71.7,
+        "level": "высокий",
+        "factors": {
+          "cvss": 0.88,
+          "log": 0.5
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "ip:198.51.100.23",
+      "type": "ip_address",
+      "indicator": "198.51.100.23",
+      "title": "Подозрительный IP-адрес: ET SCAN Potential SSH Scan",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 26 (порог 10)",
+        "детектов в VirusTotal: 12"
+      ],
+      "suricata": {
+        "alerts_count": 26,
+        "max_severity": 2,
+        "top_signatures": [
+          "ET SCAN Potential SSH Scan — 15",
+          "ET BRUTE_FORCE SSH brute force login attempt — 11"
+        ],
+        "target_ports": [
+          22
+        ],
+        "targets": [
+          "192.168.10.15"
+        ],
+        "cves": [],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 12,
+        "suspicious": 2,
+        "harmless": 58,
+        "undetected": 23,
+        "as_owner": "Example Hosting B.V.",
+        "tags": [
+          "scanner",
+          "brute-force"
+        ],
+        "source": "example"
+      },
+      "risk": {
+        "score": 70.0,
+        "level": "высокий",
+        "factors": {
+          "log": 1.0,
+          "vt": 0.4
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-118383",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-118383",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "published": "2026-11-10",
+      "description": "A use-after-free in the replication component of MongoDB Server can occur when a newly elected replica set primary completes catch-up. The condition can be caused by requests that do not require authentication, and may result in the server terminating unexpectedly or, under certain conditions,…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118383",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-121352",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-121352",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+      "published": "2026-11-10",
+      "description": "Adobe Connect is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. An attacker could exploit this vulnerability to gain unauthorized access to sensitive resources. Exploitation of this issue does not require user interaction. Scope is changed.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121352",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-145892",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-145892",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "published": "2026-12-07",
+      "description": "A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. This affects the function ValidateAuthorizationHeader of the component RTSP Server. Such manipulation of the argument Username leads to stack-based buffer overflow. The attack may be launched remotely. The exploit has been…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145892",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-148955",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-148955",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "published": "2026-12-10",
+      "description": "A security flaw has been discovered in D-Link DIR-2150 1.06B01. This affects the function wfaStaCliCommand of the file /sbin/wfa_dut. Performing a manipulation results in os command injection. The attack may be initiated remotely. The exploit has been released to the public and may be used for…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148955",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-120002",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-120002",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 9.9 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 9.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "published": "2026-11-10",
+      "description": "Incorrect authorization in Microsoft Office SharePoint allows an authorized attacker to elevate privileges over a network.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120002",
+      "suricata": null,
+      "risk": {
+        "score": 56.6,
+        "level": "средний",
+        "factors": {
+          "cvss": 0.99,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "ip:203.0.113.53",
+      "type": "ip_address",
+      "indicator": "203.0.113.53",
+      "title": "Подозрительный IP-адрес: флуд DNS-запросами",
+      "reasons": [
+        "DNS-запросов: 80 (порог 50)",
+        "детектов в VirusTotal: 9"
+      ],
+      "suricata": {
+        "alerts_count": 0,
+        "max_severity": null,
+        "top_signatures": [],
+        "target_ports": [],
+        "targets": [],
+        "cves": [],
+        "dns_queries": 80,
+        "unique_domains": 80,
+        "example_domains": [
+          "evuht6t0u.cdn-mirror.example",
+          "yltz9atsn.cdn-mirror.example",
+          "2n64kfs6v.update-check.example"
+        ]
+      },
+      "virustotal": {
+        "malicious": 9,
+        "suspicious": 3,
+        "harmless": 52,
+        "undetected": 30,
+        "as_owner": "Example Networks Inc.",
+        "tags": [
+          "dns",
+          "flood"
+        ],
+        "source": "example"
+      },
+      "risk": {
+        "score": 55.0,
+        "level": "средний",
+        "factors": {
+          "log": 0.8,
+          "vt": 0.3
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2014-0160",
+      "type": "vulnerability",
+      "indicator": "CVE-2014-0160",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 7.5 (порог 7.0)",
+        "попыток эксплуатации в логах: 3",
+        "источники: 203.0.113.150"
+      ],
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "published": "2014-04-07",
+      "description": "The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys,…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
+      "suricata": {
+        "events": 3,
+        "src_ips": [
+          "203.0.113.150"
+        ],
+        "signatures": [
+          "ET POLICY OpenSSL HeartBleed Client Attack Attempt INBOUND (CVE-2014-0160)"
+        ]
+      },
+      "risk": {
+        "score": 49.3,
+        "level": "средний",
+        "factors": {
+          "cvss": 0.75,
+          "log": 0.15
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "ip:198.51.100.90",
+      "type": "ip_address",
+      "indicator": "198.51.100.90",
+      "title": "Подозрительный IP-адрес: ET SCAN NMAP -sS window 1024",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 10 (порог 10)",
+        "детектов в VirusTotal: 0"
+      ],
+      "suricata": {
+        "alerts_count": 10,
+        "max_severity": 3,
+        "top_signatures": [
+          "ET SCAN NMAP -sS window 1024 — 10"
+        ],
+        "target_ports": [
+          80,
+          443,
+          445,
+          3389
+        ],
+        "targets": [
+          "192.168.10.101",
+          "192.168.10.102",
+          "192.168.10.103",
+          "192.168.10.104",
+          "192.168.10.105",
+          "192.168.10.106",
+          "192.168.10.107",
+          "192.168.10.15",
+          "192.168.10.20",
+          "192.168.10.30"
+        ],
+        "cves": [],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 0,
+        "harmless": 61,
+        "undetected": 33,
+        "as_owner": "Example VPS Hosting",
+        "tags": [],
+        "source": "example"
+      },
+      "risk": {
+        "score": 25.0,
+        "level": "низкий",
+        "factors": {
+          "log": 0.5,
+          "vt": 0.0
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    }
+  ]
+}

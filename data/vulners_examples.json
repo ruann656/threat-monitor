@@ -1,0 +1,249 @@
+{
+  "_comment": "УЧЕБНЫЙ ПРИМЕР ответов API Vulners. Настоящие ответы приходят только при заданном ключе VULNERS_API_KEY. Эти документы подготовлены по открытым данным NVD (services.nvd.nist.gov) на 10.12.2026 и приведены к структуре документов Vulners.",
+  "snapshot_date": "2026-12-10",
+  "top_cves": [
+    {
+      "id": [
+        "CVE-2026-118383"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2026-118383: A use-after-free in the replication component of MongoDB Server can occur when a newly elected replica set pri...",
+      "description": "A use-after-free in the replication component of MongoDB Server can occur when a newly elected replica set primary completes catch-up. The condition can be caused by requests that do not require authentication, and may result in the server terminating unexpectedly or, under certain conditions, arbitrary code execution in the context of the server process. Replica set members are affected, including the shard and config server replica set members of sharded clusters; standalone mongod instances are not.",
+      "published": "2026-11-10T21:18:58",
+      "modified": "2026-11-13T15:56:12",
+      "cvss": {
+        "score": 10.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2026-118383"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2026-118383",
+      "references": [
+        "https://jira.mongodb.org/browse/SERVER-138119",
+        "https://jira.mongodb.org/browse/SERVER-138175"
+      ]
+    },
+    {
+      "id": [
+        "CVE-2026-121352"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2026-121352: Adobe Connect is affected by an Incorrect Authorization vulnerability that could result in privilege escalatio...",
+      "description": "Adobe Connect is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. An attacker could exploit this vulnerability to gain unauthorized access to sensitive resources. Exploitation of this issue does not require user interaction. Scope is changed.",
+      "published": "2026-11-10T22:18:25",
+      "modified": "2026-12-01T15:52:02",
+      "cvss": {
+        "score": 10.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2026-121352"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2026-121352",
+      "references": [
+        "https://www.adobe.com/trust/security/products/connect/apsb26-191.html"
+      ]
+    },
+    {
+      "id": [
+        "CVE-2026-145892"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2026-145892: A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. This affects the function ValidateAut...",
+      "description": "A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. This affects the function ValidateAuthorizationHeader of the component RTSP Server. Such manipulation of the argument Username leads to stack-based buffer overflow. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
+      "published": "2026-12-07T15:22:41",
+      "modified": "2026-12-07T15:22:41",
+      "cvss": {
+        "score": 10.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2026-145892"
+      ],
+      "vulnStatus": "Deferred",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2026-145892",
+      "references": [
+        "https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/03-rtsp-digest-username-overflow",
+        "https://vuldb.com/cve/CVE-2026-145892",
+        "https://vuldb.com/submit/1096285",
+        "https://vuldb.com/vuln/450915",
+        "https://vuldb.com/vuln/450915/cti"
+      ]
+    },
+    {
+      "id": [
+        "CVE-2026-148955"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2026-148955: A security flaw has been discovered in D-Link DIR-2150 1.06B01. This affects the function wfaStaCliCommand of...",
+      "description": "A security flaw has been discovered in D-Link DIR-2150 1.06B01. This affects the function wfaStaCliCommand of the file /sbin/wfa_dut. Performing a manipulation results in os command injection. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks.",
+      "published": "2026-12-10T01:17:37",
+      "modified": "2026-12-10T01:17:37",
+      "cvss": {
+        "score": 10.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2026-148955"
+      ],
+      "vulnStatus": "Deferred",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2026-148955",
+      "references": [
+        "https://github.com/OrangeYYC/cve-report/tree/main/DLink/DIR-2150-v1.06b01/vuln01",
+        "https://vuldb.com/cve/CVE-2026-148955",
+        "https://vuldb.com/submit/1102239",
+        "https://vuldb.com/vuln/455134",
+        "https://vuldb.com/vuln/455134/cti"
+      ]
+    },
+    {
+      "id": [
+        "CVE-2026-120002"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2026-120002: Incorrect authorization in Microsoft Office SharePoint allows an authorized attacker to elevate privileges ove...",
+      "description": "Incorrect authorization in Microsoft Office SharePoint allows an authorized attacker to elevate privileges over a network.",
+      "published": "2026-11-10T19:20:26",
+      "modified": "2026-11-24T19:42:14",
+      "cvss": {
+        "score": 9.9,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2026-120002"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2026-120002",
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-120002"
+      ]
+    }
+  ],
+  "cves": {
+    "CVE-2021-41773": {
+      "id": [
+        "CVE-2021-41773"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2021-41773: A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a...",
+      "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions. The fix in Apache HTTP Server 2.4.50 was found to be incomplete, see CVE-2021-42013.",
+      "published": "2021-10-05T09:15:07",
+      "modified": "2026-06-17T04:08:53",
+      "cvss": {
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2021-41773"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773",
+      "references": [
+        "http://packetstormsecurity.com/files/164418/Apache-HTTP-Server-2.4.49-Path-Traversal-Remote-Code-Execution.html",
+        "http://packetstormsecurity.com/files/164418/Apache-HTTP-Server-2.4.49-Path-Traversal.html",
+        "http://packetstormsecurity.com/files/164629/Apache-2.4.49-2.4.50-Traversal-Remote-Code-Execution.html",
+        "http://packetstormsecurity.com/files/164941/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html",
+        "http://www.openwall.com/lists/oss-security/2021/10/05/2"
+      ]
+    },
+    "CVE-2021-42013": {
+      "id": [
+        "CVE-2021-42013"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2021-42013: It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could...",
+      "description": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue only affects Apache 2.4.49 and Apache 2.4.50 and not earlier versions.",
+      "published": "2021-10-07T16:15:09",
+      "modified": "2026-06-17T04:09:09",
+      "cvss": {
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2021-42013"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2021-42013",
+      "references": [
+        "http://jvn.jp/en/jp/JVN51106450/index.html",
+        "http://packetstormsecurity.com/files/164501/Apache-HTTP-Server-2.4.50-Path-Traversal-Code-Execution.html",
+        "http://packetstormsecurity.com/files/164609/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html",
+        "http://packetstormsecurity.com/files/164629/Apache-2.4.49-2.4.50-Traversal-Remote-Code-Execution.html",
+        "http://packetstormsecurity.com/files/164941/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html"
+      ]
+    },
+    "CVE-2017-0143": {
+      "id": [
+        "CVE-2017-0143"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2017-0143: The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8....",
+      "description": "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka \"Windows SMB Remote Code Execution Vulnerability.\" This vulnerability is different from those described in CVE-2017-0144, CVE-2017-0145, CVE-2017-0146, and CVE-2017-0148.",
+      "published": "2017-03-17T00:59:03",
+      "modified": "2026-06-17T00:57:09",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2017-0143"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2017-0143",
+      "references": [
+        "http://packetstormsecurity.com/files/154690/DOUBLEPULSAR-Payload-Execution-Neutralization.html",
+        "http://packetstormsecurity.com/files/156196/SMB-DOUBLEPULSAR-Remote-Code-Execution.html",
+        "http://www.securityfocus.com/bid/96703",
+        "http://www.securitytracker.com/id/1037991",
+        "https://cert-portal.siemens.com/productcert/pdf/ssa-701903.pdf"
+      ]
+    },
+    "CVE-2014-0160": {
+      "id": [
+        "CVE-2014-0160"
+      ],
+      "type": "cve",
+      "bulletinFamily": "NVD",
+      "title": "CVE-2014-0160: The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Exten...",
+      "description": "The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys, related to d1_both.c and t1_lib.c, aka the Heartbleed bug.",
+      "published": "2014-04-07T22:55:03",
+      "modified": "2026-06-17T00:02:24",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "cvelist": [
+        "CVE-2014-0160"
+      ],
+      "vulnStatus": "Analyzed",
+      "href": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
+      "references": [
+        "http://advisories.mageia.org/MGASA-2014-0165.html",
+        "http://blog.fox-it.com/2014/04/08/openssl-heartbleed-bug-live-blog/",
+        "http://cogentdatahub.com/ReleaseNotes.html",
+        "http://download.schneider-electric.com/files?p_Doc_Ref=SEVD%202014-119-01",
+        "http://git.openssl.org/gitweb/?p=openssl.git%3Ba=commit%3Bh=96db9023b881d7cd9f379b0c154650d6c108e9a3"
+      ]
+    }
+  }
+}

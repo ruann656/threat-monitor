@@ -1,0 +1,45 @@
+{
+  "_comment": "УЧЕБНЫЙ ПРИМЕР ответов API VirusTotal (имитация). Настоящие ответы приходят только при заданном ключе VT_API_KEY. Показатели придуманы для IP-адресов из учебного лога logs/eve.json; структура полей такая же, как в атрибутах ответа VirusTotal v3 (last_analysis_stats).",
+  "ips": {
+    "198.51.100.23": {
+      "malicious": 12,
+      "suspicious": 2,
+      "harmless": 58,
+      "undetected": 23,
+      "as_owner": "Example Hosting B.V.",
+      "tags": ["scanner", "brute-force"]
+    },
+    "203.0.113.77": {
+      "malicious": 18,
+      "suspicious": 4,
+      "harmless": 48,
+      "undetected": 25,
+      "as_owner": "Example Cloud LLC",
+      "tags": ["exploit", "scanner"]
+    },
+    "198.51.100.61": {
+      "malicious": 27,
+      "suspicious": 5,
+      "harmless": 40,
+      "undetected": 23,
+      "as_owner": "Example Telecom Ltd.",
+      "tags": ["botnet", "malware", "scanner"]
+    },
+    "203.0.113.53": {
+      "malicious": 9,
+      "suspicious": 3,
+      "harmless": 52,
+      "undetected": 30,
+      "as_owner": "Example Networks Inc.",
+      "tags": ["dns", "flood"]
+    },
+    "198.51.100.90": {
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 61,
+      "undetected": 33,
+      "as_owner": "Example VPS Hosting",
+      "tags": []
+    }
+  }
+}
