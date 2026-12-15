@@ -1,0 +1,902 @@
+{
+  "report": {
+    "generated_at": "2026-12-15 20:49:49",
+    "tool": "threat_monitor.py — автоматизированный мониторинг и реагирование на угрозы",
+    "description": "Угрозы найдены по логам Suricata и данным VirusTotal и Vulners; для каждой рассчитана оценка риска от 0 до 100."
+  },
+  "sources": {
+    "suricata": {
+      "path": "logs/eve.json",
+      "total": 226,
+      "loaded": 224,
+      "skipped": 2,
+      "blank": 0,
+      "error": ""
+    },
+    "virustotal": {
+      "mode": "api",
+      "reason": "",
+      "requests": 5,
+      "errors": [],
+      "checked": 5,
+      "found": 5,
+      "not_found": 0
+    },
+    "vulners": {
+      "mode": "api",
+      "reason": "",
+      "requests": 5,
+      "errors": [],
+      "cves_requested": 4,
+      "cves_collected": 9,
+      "search_found": 100
+    }
+  },
+  "data": {
+    "suricata": {
+      "events_total": 224,
+      "alerts_total": 69,
+      "by_type": {
+        "dns": 125,
+        "alert": 69,
+        "http": 20,
+        "flow": 10
+      },
+      "time_range": {
+        "first": "2026-12-09T21:02:07.000000+0000",
+        "last": "2026-12-09T21:59:04.000000+0000"
+      },
+      "external_ips": 6,
+      "top_signatures": [
+        {
+          "signature": "ET SCAN Potential SSH Scan",
+          "events": 15
+        },
+        {
+          "signature": "ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt",
+          "events": 12
+        },
+        {
+          "signature": "ET BRUTE_FORCE SSH brute force login attempt",
+          "events": 11
+        },
+        {
+          "signature": "ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143)",
+          "events": 10
+        },
+        {
+          "signature": "ET SCAN NMAP -sS window 1024",
+          "events": 10
+        }
+      ],
+      "alert_targets": [
+        "192.168.10.101",
+        "192.168.10.102",
+        "192.168.10.103",
+        "192.168.10.104",
+        "192.168.10.105",
+        "192.168.10.106",
+        "192.168.10.107",
+        "192.168.10.15",
+        "192.168.10.20",
+        "192.168.10.30"
+      ]
+    },
+    "virustotal": {
+      "27.133.154.218": {
+        "malicious": 3,
+        "suspicious": 3,
+        "harmless": 52,
+        "undetected": 34,
+        "country": "JP",
+        "as_owner": "SAKURA Internet Inc.",
+        "tags": [],
+        "source": "api"
+      },
+      "85.217.149.0": {
+        "malicious": 12,
+        "suspicious": 2,
+        "harmless": 47,
+        "undetected": 31,
+        "country": "CA",
+        "as_owner": "Modat B.V.",
+        "tags": [],
+        "source": "api"
+      },
+      "162.243.103.246": {
+        "malicious": 14,
+        "suspicious": 0,
+        "harmless": 45,
+        "undetected": 33,
+        "country": "US",
+        "as_owner": "DigitalOcean, LLC",
+        "tags": [],
+        "source": "api"
+      },
+      "50.16.16.211": {
+        "malicious": 3,
+        "suspicious": 3,
+        "harmless": 53,
+        "undetected": 33,
+        "country": "US",
+        "as_owner": "Amazon.com, Inc.",
+        "tags": [],
+        "source": "api"
+      },
+      "64.62.197.0": {
+        "malicious": 0,
+        "suspicious": 3,
+        "harmless": 55,
+        "undetected": 34,
+        "country": "US",
+        "as_owner": "Hurricane Electric LLC",
+        "tags": [],
+        "source": "api"
+      }
+    },
+    "vulners": {
+      "CVE-2021-41773": {
+        "cvss": 9.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "published": "2021-10-05",
+        "title": "CVE-2021-41773: A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a...",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773"
+      },
+      "CVE-2021-42013": {
+        "cvss": 9.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "published": "2021-10-07",
+        "title": "CVE-2021-42013: It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could...",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42013"
+      },
+      "CVE-2017-0143": {
+        "cvss": 8.8,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "published": "2017-03-17",
+        "title": "CVE-2017-0143: The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8....",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-0143"
+      },
+      "CVE-2014-0160": {
+        "cvss": 7.5,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "published": "2014-04-07",
+        "title": "CVE-2014-0160: The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Exten...",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160"
+      },
+      "CVE-2026-152161": {
+        "cvss": 10.0,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+        "published": "2026-12-15",
+        "title": "CVE-2026-152161",
+        "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-152161"
+      },
+      "CVE-2026-152159": {
+        "cvss": 10.0,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+        "published": "2026-12-15",
+        "title": "CVE-2026-152159",
+        "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-152159"
+      },
+      "CVE-2026-152158": {
+        "cvss": 10.0,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+        "published": "2026-12-15",
+        "title": "CVE-2026-152158",
+        "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-152158"
+      },
+      "CVE-2026-151937": {
+        "cvss": 10.0,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+        "published": "2026-12-15",
+        "title": "CVE-2026-151937",
+        "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-151937"
+      },
+      "CVE-2026-151622": {
+        "cvss": 10.0,
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+        "published": "2026-12-15",
+        "title": "CVE-2026-151622",
+        "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-151622"
+      }
+    }
+  },
+  "settings": {
+    "log_path": "logs/eve.json",
+    "vt_api_key": "задан",
+    "vulners_api_key": "задан",
+    "api_timeout": 20.0,
+    "vt_request_delay": 16.0,
+    "api_retry_delay": 10.0,
+    "vulners_request_delay": 1.0,
+    "vt_max_ips": 10,
+    "vulners_days": 30,
+    "vulners_top": 5,
+    "alert_threshold": 10,
+    "dns_threshold": 50,
+    "cvss_threshold": 7.0,
+    "vt_malicious_max": 30,
+    "risk_weight_cvss": 0.4,
+    "risk_weight_vt": 0.3,
+    "risk_weight_log": 0.3,
+    "risk_critical": 80.0,
+    "risk_high": 60.0,
+    "risk_medium": 40.0,
+    "output_dir": "output",
+    "report_format": "both",
+    "chart_top": 5,
+    "telegram_bot_token": "не задан",
+    "telegram_chat_id": "",
+    "email_smtp_server": "",
+    "email_smtp_port": 465,
+    "email_from": "",
+    "email_to": "",
+    "email_password": "не задан"
+  },
+  "summary": {
+    "threats_total": 14,
+    "by_level": {
+      "критический": 2,
+      "высокий": 3,
+      "средний": 8,
+      "низкий": 1
+    },
+    "blocked_ips": [
+      "162.243.103.246"
+    ],
+    "notified": 5
+  },
+  "top_external_ips": [
+    {
+      "ip": "27.133.154.218",
+      "alerts": 0,
+      "dns_queries": 80,
+      "total": 80,
+      "suspicious": true
+    },
+    {
+      "ip": "85.217.149.0",
+      "alerts": 26,
+      "dns_queries": 0,
+      "total": 26,
+      "suspicious": true
+    },
+    {
+      "ip": "162.243.103.246",
+      "alerts": 20,
+      "dns_queries": 0,
+      "total": 20,
+      "suspicious": true
+    },
+    {
+      "ip": "50.16.16.211",
+      "alerts": 10,
+      "dns_queries": 0,
+      "total": 10,
+      "suspicious": true
+    },
+    {
+      "ip": "64.62.197.0",
+      "alerts": 10,
+      "dns_queries": 0,
+      "total": 10,
+      "suspicious": true
+    }
+  ],
+  "threats": [
+    {
+      "id": "ip:162.243.103.246",
+      "type": "ip_address",
+      "indicator": "162.243.103.246",
+      "title": "Подозрительный IP-адрес: ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 20 (порог 10)",
+        "детектов в VirusTotal: 14"
+      ],
+      "suricata": {
+        "alerts_count": 20,
+        "max_severity": 1,
+        "top_signatures": [
+          "ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt — 12",
+          "ET EXPLOIT Possible CVE-2021-42013 Apache HTTPD Path Traversal RCE Attempt — 8"
+        ],
+        "target_ports": [
+          80
+        ],
+        "targets": [
+          "192.168.10.20"
+        ],
+        "http_requests": [
+          "/cgi-bin/.%2e/.%2e/.%2e/.%2e/bin/sh",
+          "/cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd"
+        ],
+        "cves": [
+          "CVE-2021-41773",
+          "CVE-2021-42013"
+        ],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 14,
+        "suspicious": 0,
+        "harmless": 45,
+        "undetected": 33,
+        "country": "US",
+        "as_owner": "DigitalOcean, LLC",
+        "tags": [],
+        "source": "api"
+      },
+      "risk": {
+        "score": 83.2,
+        "level": "критический",
+        "factors": {
+          "log": 1.0,
+          "vt": 0.467,
+          "cvss": 0.98
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3,
+          "cvss": 0.4
+        }
+      },
+      "response": [
+        "имитация блокировки IP",
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2021-41773",
+      "type": "vulnerability",
+      "indicator": "CVE-2021-41773",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 9.8 (порог 7.0)",
+        "попыток эксплуатации в логах: 12",
+        "источники: 162.243.103.246"
+      ],
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "published": "2021-10-05",
+      "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773",
+      "suricata": {
+        "events": 12,
+        "src_ips": [
+          "162.243.103.246"
+        ],
+        "signatures": [
+          "ET EXPLOIT Possible CVE-2021-41773 Apache HTTPD Path Traversal Attempt"
+        ]
+      },
+      "risk": {
+        "score": 81.7,
+        "level": "критический",
+        "factors": {
+          "cvss": 0.98,
+          "log": 0.6
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "рекомендация: установить обновление",
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2021-42013",
+      "type": "vulnerability",
+      "indicator": "CVE-2021-42013",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 9.8 (порог 7.0)",
+        "попыток эксплуатации в логах: 8",
+        "источники: 162.243.103.246"
+      ],
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "published": "2021-10-07",
+      "description": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42013",
+      "suricata": {
+        "events": 8,
+        "src_ips": [
+          "162.243.103.246"
+        ],
+        "signatures": [
+          "ET EXPLOIT Possible CVE-2021-42013 Apache HTTPD Path Traversal RCE Attempt"
+        ]
+      },
+      "risk": {
+        "score": 73.1,
+        "level": "высокий",
+        "factors": {
+          "cvss": 0.98,
+          "log": 0.4
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2017-0143",
+      "type": "vulnerability",
+      "indicator": "CVE-2017-0143",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 8.8 (порог 7.0)",
+        "попыток эксплуатации в логах: 10",
+        "источники: 50.16.16.211"
+      ],
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "published": "2017-03-17",
+      "description": "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-0143",
+      "suricata": {
+        "events": 10,
+        "src_ips": [
+          "50.16.16.211"
+        ],
+        "signatures": [
+          "ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143)"
+        ]
+      },
+      "risk": {
+        "score": 71.7,
+        "level": "высокий",
+        "factors": {
+          "cvss": 0.88,
+          "log": 0.5
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "ip:85.217.149.0",
+      "type": "ip_address",
+      "indicator": "85.217.149.0",
+      "title": "Подозрительный IP-адрес: ET SCAN Potential SSH Scan",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 26 (порог 10)",
+        "детектов в VirusTotal: 12"
+      ],
+      "suricata": {
+        "alerts_count": 26,
+        "max_severity": 2,
+        "top_signatures": [
+          "ET SCAN Potential SSH Scan — 15",
+          "ET BRUTE_FORCE SSH brute force login attempt — 11"
+        ],
+        "target_ports": [
+          22
+        ],
+        "targets": [
+          "192.168.10.15"
+        ],
+        "http_requests": [],
+        "cves": [],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 12,
+        "suspicious": 2,
+        "harmless": 47,
+        "undetected": 31,
+        "country": "CA",
+        "as_owner": "Modat B.V.",
+        "tags": [],
+        "source": "api"
+      },
+      "risk": {
+        "score": 70.0,
+        "level": "высокий",
+        "factors": {
+          "log": 1.0,
+          "vt": 0.4
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3
+        }
+      },
+      "response": [
+        "уведомление"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-151622",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-151622",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+      "published": "2026-12-15",
+      "description": "A security vulnerability has been detected in Linksys WRT54GL 4.30.18. Impacted is an unknown function of the component httpd. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
+      "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-151622",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-151937",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-151937",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+      "published": "2026-12-15",
+      "description": "A security flaw has been discovered in DrayTek Vigor2962, Vigor2962P, Vigor3910, Vigor3912 and Vigor3912S up to 4.4.6.3. Affected by this vulnerability is an unknown functionality of the component DrayOS DNS Response Handler. The manipulation results in stack-based buffer overflow. The attack may…",
+      "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-151937",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-152158",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-152158",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+      "published": "2026-12-15",
+      "description": "A vulnerability was detected in Netis NC63 3.0.0.3327. Affected is the function FUN_0040e460 of the file /bin/netis.cgi. The manipulation results in missing authentication. It is possible to launch the attack remotely. The exploit is now public and may be used. The vendor was contacted early about…",
+      "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-152158",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-152159",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-152159",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+      "published": "2026-12-15",
+      "description": "A flaw has been found in Netis NC63 up to 3.0.0.3327. Affected by this vulnerability is the function FUN_0040f7f4 of the file skk_set.cgi. This manipulation of the argument lanIpAddr causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been published and may be…",
+      "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-152159",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2026-152161",
+      "type": "vulnerability",
+      "indicator": "CVE-2026-152161",
+      "origin": "vulners",
+      "title": "Свежая уязвимость из бюллетеня Vulners (в логах не встречалась)",
+      "reasons": [
+        "CVSS 10.0 (порог 7.0)",
+        "в логах Suricata попыток эксплуатации не обнаружено"
+      ],
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/SC:H/VI:H/SI:H/VA:H/SA:H/E:P",
+      "published": "2026-12-15",
+      "description": "A vulnerability was found in Netis NC63 3.0.0.3327. This affects the function tools_set of the file /bin/netis.cgi of the component Ping Traceroute Diagnostic Tool. Performing a manipulation of the argument IpAddr results in os command injection. The attack may be initiated remotely. The exploit…",
+      "url": "https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2026-152161",
+      "suricata": null,
+      "risk": {
+        "score": 57.1,
+        "level": "средний",
+        "factors": {
+          "cvss": 1.0,
+          "log": 0.0
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "ip:50.16.16.211",
+      "type": "ip_address",
+      "indicator": "50.16.16.211",
+      "title": "Подозрительный IP-адрес: ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143)",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 10 (порог 10)",
+        "детектов в VirusTotal: 3"
+      ],
+      "suricata": {
+        "alerts_count": 10,
+        "max_severity": 1,
+        "top_signatures": [
+          "ET EXPLOIT Possible EternalBlue MS17-010 SMB RCE Attempt (CVE-2017-0143) — 10"
+        ],
+        "target_ports": [
+          445
+        ],
+        "targets": [
+          "192.168.10.30"
+        ],
+        "http_requests": [],
+        "cves": [
+          "CVE-2017-0143"
+        ],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 3,
+        "suspicious": 3,
+        "harmless": 53,
+        "undetected": 33,
+        "country": "US",
+        "as_owner": "Amazon.com, Inc.",
+        "tags": [],
+        "source": "api"
+      },
+      "risk": {
+        "score": 53.2,
+        "level": "средний",
+        "factors": {
+          "log": 0.5,
+          "vt": 0.1,
+          "cvss": 0.88
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3,
+          "cvss": 0.4
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "cve:CVE-2014-0160",
+      "type": "vulnerability",
+      "indicator": "CVE-2014-0160",
+      "origin": "suricata",
+      "title": "Уязвимость, попытка эксплуатации в логах Suricata",
+      "reasons": [
+        "CVSS 7.5 (порог 7.0)",
+        "попыток эксплуатации в логах: 3",
+        "источники: 34.204.119.63"
+      ],
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "published": "2014-04-07",
+      "description": "The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys,…",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
+      "suricata": {
+        "events": 3,
+        "src_ips": [
+          "34.204.119.63"
+        ],
+        "signatures": [
+          "ET POLICY OpenSSL HeartBleed Client Attack Attempt INBOUND (CVE-2014-0160)"
+        ]
+      },
+      "risk": {
+        "score": 49.3,
+        "level": "средний",
+        "factors": {
+          "cvss": 0.75,
+          "log": 0.15
+        },
+        "weights": {
+          "cvss": 0.4,
+          "log": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "ip:27.133.154.218",
+      "type": "ip_address",
+      "indicator": "27.133.154.218",
+      "title": "Подозрительный IP-адрес: флуд DNS-запросами",
+      "reasons": [
+        "DNS-запросов: 80 (порог 50)",
+        "детектов в VirusTotal: 3"
+      ],
+      "suricata": {
+        "alerts_count": 0,
+        "max_severity": null,
+        "top_signatures": [],
+        "target_ports": [],
+        "targets": [],
+        "http_requests": [],
+        "cves": [],
+        "dns_queries": 80,
+        "unique_domains": 80,
+        "example_domains": [
+          "evuht6t0u.cdn-mirror.example",
+          "yltz9atsn.cdn-mirror.example",
+          "2n64kfs6v.update-check.example"
+        ]
+      },
+      "virustotal": {
+        "malicious": 3,
+        "suspicious": 3,
+        "harmless": 52,
+        "undetected": 34,
+        "country": "JP",
+        "as_owner": "SAKURA Internet Inc.",
+        "tags": [],
+        "source": "api"
+      },
+      "risk": {
+        "score": 45.0,
+        "level": "средний",
+        "factors": {
+          "log": 0.8,
+          "vt": 0.1
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    },
+    {
+      "id": "ip:64.62.197.0",
+      "type": "ip_address",
+      "indicator": "64.62.197.0",
+      "title": "Подозрительный IP-адрес: ET SCAN NMAP -sS window 1024",
+      "reasons": [
+        "срабатываний сигнатур Suricata: 10 (порог 10)",
+        "детектов в VirusTotal: 0"
+      ],
+      "suricata": {
+        "alerts_count": 10,
+        "max_severity": 3,
+        "top_signatures": [
+          "ET SCAN NMAP -sS window 1024 — 10"
+        ],
+        "target_ports": [
+          80,
+          443,
+          445,
+          3389
+        ],
+        "targets": [
+          "192.168.10.101",
+          "192.168.10.102",
+          "192.168.10.103",
+          "192.168.10.104",
+          "192.168.10.105",
+          "192.168.10.106",
+          "192.168.10.107",
+          "192.168.10.15",
+          "192.168.10.20",
+          "192.168.10.30"
+        ],
+        "http_requests": [],
+        "cves": [],
+        "dns_queries": 0,
+        "unique_domains": 0,
+        "example_domains": []
+      },
+      "virustotal": {
+        "malicious": 0,
+        "suspicious": 3,
+        "harmless": 55,
+        "undetected": 34,
+        "country": "US",
+        "as_owner": "Hurricane Electric LLC",
+        "tags": [],
+        "source": "api"
+      },
+      "risk": {
+        "score": 25.0,
+        "level": "низкий",
+        "factors": {
+          "log": 0.5,
+          "vt": 0.0
+        },
+        "weights": {
+          "log": 0.3,
+          "vt": 0.3
+        }
+      },
+      "response": [
+        "запись в журнал"
+      ]
+    }
+  ]
+}

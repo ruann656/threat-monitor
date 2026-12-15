@@ -1,0 +1,52 @@
+{
+  "_comment": "Снимок НАСТОЯЩИХ ответов API VirusTotal, полученных 15.12.2026 для адресов атакующих из учебного лога logs/eve.json. Используется, когда ключ VT_API_KEY не задан или API не ответил. Показатели VirusTotal со временем меняются: при живом запросе числа могут отличаться от снимка.",
+  "_captured": "2026-12-15",
+  "_source": "GET https://www.virustotal.com/api/v3/ip_addresses/{ip}",
+  "ips": {
+    "85.217.149.0": {
+      "malicious": 12,
+      "suspicious": 2,
+      "harmless": 47,
+      "undetected": 31,
+      "country": "CA",
+      "as_owner": "Modat B.V.",
+      "tags": []
+    },
+    "162.243.103.246": {
+      "malicious": 14,
+      "suspicious": 0,
+      "harmless": 45,
+      "undetected": 33,
+      "country": "US",
+      "as_owner": "DigitalOcean, LLC",
+      "tags": []
+    },
+    "50.16.16.211": {
+      "malicious": 3,
+      "suspicious": 3,
+      "harmless": 53,
+      "undetected": 33,
+      "country": "US",
+      "as_owner": "Amazon.com, Inc.",
+      "tags": []
+    },
+    "27.133.154.218": {
+      "malicious": 3,
+      "suspicious": 3,
+      "harmless": 52,
+      "undetected": 34,
+      "country": "JP",
+      "as_owner": "SAKURA Internet Inc.",
+      "tags": []
+    },
+    "64.62.197.0": {
+      "malicious": 0,
+      "suspicious": 3,
+      "harmless": 55,
+      "undetected": 34,
+      "country": "US",
+      "as_owner": "Hurricane Electric LLC",
+      "tags": []
+    }
+  }
+}

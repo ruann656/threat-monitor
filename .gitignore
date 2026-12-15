@@ -1,0 +1,16 @@
+# Ключи и локальные настройки — не публикуются
+.env
+.env.*
+!.env.example
+
+# Служебные файлы Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Служебные файлы ОС и редакторов
+.DS_Store
+.idea/
+.vscode/
